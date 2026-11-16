@@ -1,0 +1,122 @@
+/* This styles index.html */
+
+body {
+    background: linear-gradient(rgb(157, 222, 250) 85%, rgb(255, 168, 98) 99%);
+    /* ignore this for now */
+    /* background: linear-gradient(#6ed1ff, #ffb5a1); */
+}
+
+#video-section, #modes-section {
+    width: 300px;
+    border-radius: 25px;
+	background-color: white;
+}
+
+#video-section h2 {
+    font-size: 28px;
+}
+
+p, li, button {
+    font-family: "Lato", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #ce2900;
+    font-variation-settings:
+        "GRAD" 0;
+    /*border: black 2px solid;*/
+}
+
+video {
+    /* mirror the preview so your left hand shows on the left, like a mirror */
+    transform: scaleX(-1);
+    border-radius: 25px;
+    margin-top: 25px;
+    margin-left: 25px;
+}
+
+#video-section p img {
+    margin-right: 15px;
+    margin-top: 0;
+}
+
+#video-section p {
+    /* display: flex and align-items: center
+    to vertically center things */
+    display: flex;
+    align-items: center;
+    font-size: 21px;
+    /*border: black 2px solid;*/
+}
+
+#game-section {
+    width: 1200px;
+    height: 800px;
+    /* centering the game horizontally for now. */
+    /*margin-left: 130px;*/
+    /* border: black 2px solid; */
+}
+
+iframe {
+    /* get rid of the game screen's stupid border */
+    border: none;
+}
+
+#modes-section {
+    display: flex;
+    flex-direction: column;
+    /* this aligns buttons too */
+    text-align: center;
+}
+
+button {
+    width: 120px;
+    height: 60px;
+    border-radius: 40px;
+    border: none;
+    font-size: 18px;
+}
+
+/*
+.butt:hover {
+    color: black;
+    background-color: rgb(255, 255, 169);
+}
+*/
+
+.b2:hover {
+    color: black;
+    background-color: rgb(255, 255, 169);
+}
+
+#content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+h2, h3 {
+    font-family: "Cagliostro", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    color: #ff7700;
+    text-align: center;
+    /*border: black 2px solid;*/
+}
+
+h1 {
+    color: white;
+    font-size: 72px;
+    font-family: "Knewave", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    /* I'm using border attributes to help me visually debug things */
+    /* border: black 2px solid; */
+    margin-top: 0;
+}
+
+#video-section p.wings-hint {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 25px 10px;
+}
