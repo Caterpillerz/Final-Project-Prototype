@@ -12,8 +12,8 @@ const GAME = {
   // fish, so it's drawn big and the hitbox is kept small.
   player: { src: "assets/KanagrooIdle.png", size: 260, hitW: 40, hitH: 55 },
 
-  // little fish swimming by in the background. These can't hit you.
-  scenery: { src: "assets/jagged-rock.png", count: 20, maxSize: 150, aspect: 1, alpha: 1 },
+  // Scenic trees that you jump by. These can't hit you.
+  scenery: { src: "assets/KanagrooTree.png", count: 10, maxSize: 300, aspect: 1, alpha: 1 },
 
   // different rocks. Hitting one ends the game.
   obstacles: [
