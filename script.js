@@ -16,6 +16,7 @@ let vidSectHeading = document.querySelector("#video-section > h2");
 let vidSectControls = document.querySelector("#video-section > ul");
 let flyGame = document.getElementById("game-section");
 let swimGame = document.getElementById("game2-section");
+let jumpGame = document.getElementById("game3-section");
 let vidSectControlText = document.querySelectorAll("#video-section p");
 let modeSect = document.getElementById("modes-section");
 let modeSectHeading = document.querySelector("#modes-section > h2");
@@ -196,6 +197,7 @@ function switchToFlying() {
   }
   flyGame.style.display = "block";
   swimGame.style.display = "none";
+  jumpGame.style.display = "none";
 
   mode = "flying";
 }
@@ -226,8 +228,40 @@ function switchToSwimming() {
   }
   flyGame.style.display = "none";
   swimGame.style.display = "block";
+  jumpGame.style.display = "none";
 
   mode = "swimming";
+}
+
+// switch the website to jumping mode
+function switchToJumping() {
+  // let splash = document.getElementById("start-swimming");
+
+  title.textContent = "Jumping Game";
+  vidSectHeading.textContent = "Get a hop on!"
+  modeSectHeading.textContent = "You're currently jumping!"
+
+  //flyAudio.pause();
+  //splash.play();
+  //swimAudio.play();
+
+  body.style.background = "linear-gradient(rgb(47, 102, 219) 85%, rgb(0, 54, 170) 99%";
+  title.style = "color: #0f183b; font-size: 72px; font-family: \"Flavors\", cursive; font-weight: 400; font-style: normal; text-align: center; margin-top: 0;";
+  vidSect.style.backgroundColor = "#0f183b";
+  modeSect.style.backgroundColor = "#0f183b";
+  vidSectHeading.style = "color: #44e65a";
+  modeSectHeading.style = "color: #44e65a";
+  for (let control of vidSectControlText) {
+    control.style = "color: #20bb73";
+  }
+  for (let b of buttons) {
+    b.style = "color: #20bb73; background-color: #232e5a;";
+  }
+  flyGame.style.display = "none";
+  swimGame.style.display = "none";
+  jumpGame.style.display = "block";
+
+  mode = "jumping";
 }
 
 export function getMode() {
@@ -238,5 +272,6 @@ startCamera();
 switchToFlying();
 
 // adding event listeners for the buttons
+document.getElementById("jump-button").addEventListener("click", switchToJumping);
 document.getElementById("swim-button").addEventListener("click", switchToSwimming);
 document.getElementById("fly-button").addEventListener("click", switchToFlying);
