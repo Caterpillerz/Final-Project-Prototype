@@ -245,7 +245,7 @@ function switchToJumping() {
   //splash.play();
   //swimAudio.play();
 
-  body.style.background = "linear-gradient(rgb(47, 102, 219) 85%, rgb(0, 54, 170) 99%";
+  body.style.background = "linear-gradient(rgb(243, 184, 73) 85%, rgb(85, 51, 7) 99%";
   title.style = "color: #0f183b; font-size: 72px; font-family: \"Flavors\", cursive; font-weight: 400; font-style: normal; text-align: center; margin-top: 0;";
   vidSect.style.backgroundColor = "#0f183b";
   modeSect.style.backgroundColor = "#0f183b";
