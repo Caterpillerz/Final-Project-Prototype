@@ -13,7 +13,7 @@ const GAME = {
   player: { src: "assets/KanagrooIdle.png", size: 260, hitW: 40, hitH: 55 },
 
   // Scenic trees that you jump by. These can't hit you.
-  scenery: { src: "assets/KanagrooTree.png", count: 10, maxSize: 300, aspect: 1, alpha: 1 },
+  scenery: { src: "assets/KanagrooTree.png", count: 10, maxSize: 800, aspect: 1, alpha: 1 },
 
   // different rocks. Hitting one ends the game.
   obstacles: [
@@ -24,7 +24,7 @@ const GAME = {
     { src: "assets/two-rock-cluster.png" },
     { src: "assets/rounded-boulder.png" },
   ],
-  obstacleSize: 300,
+  obstacleSize: 100,
 
   hud: { box: [15, 24, 59, 170], text: [255, 255, 255] },
 };

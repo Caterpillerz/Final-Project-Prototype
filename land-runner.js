@@ -326,7 +326,7 @@ function Scenery() {
   // trying to mess with where the trees spawn. They should also only spawn
   // at lower ys like the rocks do.
   this.x = random(-width, width);
-  this.y = random(-height / 2, height);
+  this.y = -150;
   this.z = random(width);
 
   this.update = function() {
@@ -334,13 +334,14 @@ function Scenery() {
     if (this.z < 1) {
       this.z = width;
       this.x = random(-width, width);
-      this.y = random(-height, height);
+      this.y = -150;
     }
   }
 
   this.show = function() {
     var sx = (this.x * width - camX * Z_HIT) / this.z;
-    var sy = (this.y * height - camY * Z_HIT) / this.z;
+    //var sy = (this.y * height - camY * Z_HIT) / this.z;
+    var sy = -150;
     // the z value controls the size: closer = bigger. The smallest size is
     // 1 (not 0) so things don't blow up to infinite size up close.
     var r = map(this.z, 0, width, GAME.scenery.maxSize, 1);

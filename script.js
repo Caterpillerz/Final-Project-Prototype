@@ -23,6 +23,7 @@ let modeSectHeading = document.querySelector("#modes-section > h2");
 let buttons = document.querySelectorAll("button");
 let flyAudio = document.getElementById("wind-sound");
 let swimAudio = document.getElementById("water-sound");
+let jumpAudio = document.getElementById("land-sound");
 
 import {
   FilesetResolver,
@@ -180,6 +181,7 @@ function switchToFlying() {
   modeSectHeading.textContent = "You're currently flying!"
 
   swimAudio.pause();
+  jumpAudio.pause();
   gust.play();
   flyAudio.play();
 
@@ -211,6 +213,7 @@ function switchToSwimming() {
   modeSectHeading.textContent = "You're currently swimming!"
 
   flyAudio.pause();
+  jumpAudio.pause();
   splash.play();
   swimAudio.play();
 
@@ -235,15 +238,16 @@ function switchToSwimming() {
 
 // switch the website to jumping mode
 function switchToJumping() {
-  // let splash = document.getElementById("start-swimming");
+  let landing = document.getElementById("start-jumping");
 
   title.textContent = "Jumping Game";
   vidSectHeading.textContent = "Get a hop on!"
   modeSectHeading.textContent = "You're currently jumping!"
 
-  //flyAudio.pause();
-  //splash.play();
-  //swimAudio.play();
+  flyAudio.pause();
+  swimAudio.pause();
+  landing.play();
+  jumpAudio.play();
 
   body.style.background = "linear-gradient(rgb(243, 184, 73) 85%, rgb(85, 51, 7) 99%";
   title.style = "color: #0f183b; font-size: 72px; font-family: \"Flavors\", cursive; font-weight: 400; font-style: normal; text-align: center; margin-top: 0;";
