@@ -112,32 +112,32 @@ function processPose(results) {
   // Debug readouts — only written if the debug panel in index.html is enabled.
   // (Writing to missing elements used to crash this function every frame,
   // which stopped the pose from ever reaching the game.)
-  const leftWristEl = document.getElementById("left-wrist");
-  const rightWristEl = document.getElementById("right-wrist");
-  const leftHipEl = document.getElementById("left-hip");
-  const rightHipEl = document.getElementById("right-hip");
-  const leftKneeEl = document.getElementById("left-knee");
-  const rightKneeEl = document.getElementById("right-knee");
-  if (hasPerson && leftWristEl && rightWristEl) {
-    const leftWrist = landmarks[15];
-    const rightWrist = landmarks[16];
-    const leftHip = landmarks[23];
-    const rightHip = landmarks[24];
-    const leftKnee = landmarks[25];
-    const rightKnee = landmarks[26];
-    leftWristEl.textContent =
-      `Left wrist x: ${leftWrist.x.toFixed(2)} y: ${leftWrist.y.toFixed(2)}`;
-    rightWristEl.textContent =
-      `Right wrist x: ${rightWrist.x.toFixed(2)} y: ${rightWrist.y.toFixed(2)}`;
-    leftHipEl.textContent =
-      `Left hip x: ${leftHip.x.toFixed(2)} y: ${leftHip.y.toFixed(2)}`;
-    rightHipEl.textContent =
-      `Right hip x: ${rightHip.x.toFixed(2)} y: ${rightHip.y.toFixed(2)}`;
-    leftKneeEl.textContent =
-      `Left knee x: ${leftKnee.x.toFixed(2)} y: ${leftKnee.y.toFixed(2)}`;
-    rightKneeEl.textContent =
-      `Right knee x: ${rightKnee.x.toFixed(2)} y: ${rightKnee.y.toFixed(2)}`;
-  }
+  // const leftWristEl = document.getElementById("left-wrist");
+  // const rightWristEl = document.getElementById("right-wrist");
+  // const leftHipEl = document.getElementById("left-hip");
+  // const rightHipEl = document.getElementById("right-hip");
+  // const leftKneeEl = document.getElementById("left-knee");
+  // const rightKneeEl = document.getElementById("right-knee");
+  // if (hasPerson && leftWristEl && rightWristEl) {
+  //   const leftWrist = landmarks[15];
+  //   const rightWrist = landmarks[16];
+  //   const leftHip = landmarks[23];
+  //   const rightHip = landmarks[24];
+  //   const leftKnee = landmarks[25];
+  //   const rightKnee = landmarks[26];
+  //   leftWristEl.textContent =
+  //     `Left wrist x: ${leftWrist.x.toFixed(2)} y: ${leftWrist.y.toFixed(2)}`;
+  //   rightWristEl.textContent =
+  //     `Right wrist x: ${rightWrist.x.toFixed(2)} y: ${rightWrist.y.toFixed(2)}`;
+  //   leftHipEl.textContent =
+  //     `Left hip x: ${leftHip.x.toFixed(2)} y: ${leftHip.y.toFixed(2)}`;
+  //   rightHipEl.textContent =
+  //     `Right hip x: ${rightHip.x.toFixed(2)} y: ${rightHip.y.toFixed(2)}`;
+  //   leftKneeEl.textContent =
+  //     `Left knee x: ${leftKnee.x.toFixed(2)} y: ${leftKnee.y.toFixed(2)}`;
+  //   rightKneeEl.textContent =
+  //     `Right knee x: ${rightKnee.x.toFixed(2)} y: ${rightKnee.y.toFixed(2)}`;
+  // }
 
   const pose = readPose(landmarks, video.videoWidth || 640, video.videoHeight || 480);
   const seen = pose.command;
@@ -166,8 +166,8 @@ function processPose(results) {
   if ((landmarks[25].y - landmarks[23].y) < 0.1 && (landmarks[25].y - landmarks[23].y) > -0.1
     || (landmarks[26].y - landmarks[24].y) < 0.1 && (landmarks[26].y - landmarks[24].y) > -0.1) {
     // debugging
-    leftHipEl.textContent = "Jumping high";
-    rightHipEl.textContent = "like a kangaroo!";
+    // leftHipEl.textContent = "Jumping high";
+    // rightHipEl.textContent = "like a kangaroo!";
     command = "jump";
   }
 
