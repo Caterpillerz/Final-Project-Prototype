@@ -13,6 +13,7 @@ const Z_HIT = 60;           // depth where obstacles reach the player
 const STEER_SPEED = 24;      // how fast steering moves you
 const CAM_LIMIT = 900;      // how far you can wander from the middle
 let PLAYER_Y;               // player sits near the bottom (set in setup)
+let JUMP_SPEED;
 
 var particles = [];
 var obstacles = [];
@@ -61,6 +62,7 @@ async function setup() {
   pixelDensity(1);
   createCanvas(1200, 800);
   PLAYER_Y = height / 2 - 140;
+  JUMP_SPEED = STEER_SPEED;
 
   // PERFORMANCE: the art files are 2000-3000px wide but are never drawn
   // bigger than a few hundred pixels. Shrinking them once here is much
@@ -155,8 +157,7 @@ function steer() {
   if (command === "left") camX -= STEER_SPEED;
   if (command === "right") camX += STEER_SPEED;
   if (command === "jump") {
-    let jumpSpeed = STEER_SPEED;
-    jump(jumpSpeed);
+    jump();
   }
   camX = constrain(camX, -CAM_LIMIT, CAM_LIMIT);
   camY = constrain(camY, -CAM_LIMIT, CAM_LIMIT);
@@ -170,31 +171,20 @@ window.addEventListener("message", function (event) {
   }
 });
 
-function jump(jumpSpeed) {
+function jump() {
   // debugging. ground level is when camY = 0,
   // and when PLAYER_Y = 260.
   // only jump when we're at ground level.
   // I have to remember that y is inverted on web browsers.
-  // document.write("I'm gonna jump! Ground level is " + PLAYER_Y);
+  // document.write("I'm jumping! I'm at " + PLAYER_Y + " and my jump speed is " + JUMP_SPEED + ". ");
   speed = 16;
-  PLAYER_Y -= jumpSpeed;
-  // PLAYER_Y -= gravity(jumpSpeed);
-  // let jumping = false;
-  // if (camY >= 0) {
-  //   jumping = true;
-  // }
-  // while (jumping) {
-  //   speed = 16;
-  //   camY -= STEER_SPEED;
-  // }
+  PLAYER_Y -= JUMP_SPEED;
+  JUMP_SPEED -= 1;
 }
 
-// A helper function to make the kangaroo fall upon jumping
-function gravity(jumpSpeed) {
-  while (PLAYER_Y < 260) {
-    return jumpSpeed - 1;
-  }
-}
+  // if (PLAYER_Y >= 260) {
+  //   jumpSpeed = STEER_SPEED;
+  // }
 
 // ---------- the player ----------
 
