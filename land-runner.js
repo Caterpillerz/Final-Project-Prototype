@@ -118,6 +118,7 @@ function draw() {
     // speed = map(constrain(mouseX, 0, width), 0, width, 0, GAME.maxSpeed);
     speed = 0;
     steer();
+    gravity();
     distance += speed / 10;
   } else {
     speed = 0;
@@ -154,11 +155,13 @@ function steer() {
     else if (keyIsDown(DOWN_ARROW)) command = "down";
   }
 
+  // FOR THE JUMP COMMAND: jumping activates when we squat to jump OR
+  // when the player is already in the air (y < 260) so that the player
+  // falls on its own
   if (command === "left") camX -= STEER_SPEED;
   if (command === "right") camX += STEER_SPEED;
-  if (command === "jump") {
-    jump();
-  }
+  if (command === "jump" || PLAYER_Y < 260) jump();
+
   camX = constrain(camX, -CAM_LIMIT, CAM_LIMIT);
   camY = constrain(camY, -CAM_LIMIT, CAM_LIMIT);
 }
@@ -179,12 +182,18 @@ function jump() {
   // document.write("I'm jumping! I'm at " + PLAYER_Y + " and my jump speed is " + JUMP_SPEED + ". ");
   speed = 16;
   PLAYER_Y -= JUMP_SPEED;
-  JUMP_SPEED -= 1;
+  // JUMP_SPEED -= 1;
 }
 
-  // if (PLAYER_Y >= 260) {
-  //   jumpSpeed = STEER_SPEED;
-  // }
+// A helper function to accelerate the kangaroo downward when it
+// is in the air.
+function gravity() {
+  if (PLAYER_Y < 260) {
+    JUMP_SPEED -= 1;
+  } else {
+    JUMP_SPEED = STEER_SPEED;
+  }
+}
 
 // ---------- the player ----------
 
