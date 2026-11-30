@@ -10,7 +10,7 @@
         <!-- Links to different fonts we will be using -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Flavors&family=Knewave&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">    </head>
+        <link href="https://fonts.googleapis.com/css2?family=Cagliostro&family=Flavors&family=Frijole&family=Knewave&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">    </head>
     <body>
         <div id="content">
             <!-- The section that has the video playing -->
@@ -20,13 +20,14 @@
                 </div>
                 <p id="current-pose" class="wings-hint">Camera starting…</p>
                 <h2>Take to the skies!</h2>
-                <p class="wings-hint">Hold your arms out like wings to fly</p>
+                <p class="wings-hint" id="flavor-text">Hold your arms out like wings to fly</p>
                 <ul>
                     <p><img src="assets/leanLeft.png" width="35px"> <span>tilt your wings left to strafe left</span></p>
                     <p><img src="assets/leanRight.png" width="35px"> <span>tilt your wings right to strafe right</span></p>
                     <p><img src="assets/armsUp.png" width="30px"> <span>raise both wings to fly upward</span></p>
                     <p><img src="assets/armsDown.png" width="30px"> <span>lower both wings to dive downward</span></p>
                 </ul>
+                <!--
                 <div id="debug-area">
                     <h3>15 (left wrist) and 16 (right wrist), x and y values only</h3>
                     <ul>
@@ -46,6 +47,7 @@
                         </li>
                     </ul>
                 </div>
+                -->
             </div>
 
             <!-- Display the game -->

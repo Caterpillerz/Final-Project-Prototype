@@ -13,11 +13,12 @@ let body = document.querySelector("body");
 let title = document.querySelector("h1");
 let vidSect = document.getElementById("video-section");
 let vidSectHeading = document.querySelector("#video-section > h2");
+let vidSectFlavor = document.getElementById("flavor-text");
 let vidSectControls = document.querySelector("#video-section > ul");
 let flyGame = document.getElementById("game-section");
 let swimGame = document.getElementById("game2-section");
 let jumpGame = document.getElementById("game3-section");
-let vidSectControlText = document.querySelectorAll("#video-section p");
+let vidSectControlText = document.getElementsByClassName("wings-hint");
 let modeSect = document.getElementById("modes-section");
 let modeSectHeading = document.querySelector("#modes-section > h2");
 let buttons = document.querySelectorAll("button");
@@ -124,8 +125,8 @@ function processPose(results) {
     const rightHip = landmarks[24];
     const leftKnee = landmarks[25];
     const rightKnee = landmarks[26];
-    // leftWristEl.textContent =
-      `Current command: ${command}`;
+    leftWristEl.textContent =
+      `Left wrist x: ${leftWrist.x.toFixed(2)} y: ${leftWrist.y.toFixed(2)}`;
     rightWristEl.textContent =
       `Right wrist x: ${rightWrist.x.toFixed(2)} y: ${rightWrist.y.toFixed(2)}`;
     leftHipEl.textContent =
@@ -208,6 +209,7 @@ function switchToFlying() {
   title.textContent = "Flying Game";
   vidSectHeading.textContent = "Take to the skies!"
   modeSectHeading.textContent = "You're currently flying!"
+  vidSectFlavor.textContent = "Hold your arms out like wings to fly";
 
   swimAudio.pause();
   jumpAudio.pause();
@@ -220,8 +222,12 @@ function switchToFlying() {
   modeSect.style.backgroundColor = "white";
   vidSectHeading.style = "color: #ff7700;";
   modeSectHeading.style = "color: #ff7700;";
-  for (let control of vidSectControlText) {
-    control.style = "color: #ce2900;";
+  vidSectControls.innerHTML = "<p><img src=\"assets/leanLeft.png\" width=\"35px\"> <span style=\"color: #ce2900\">tilt your wings left to strafe left</span></p>"
+                    + "<p><img src=\"assets/leanRight.png\" width=\"35px\"> <span style=\"color: #ce2900\">tilt your wings right to strafe right</span></p>"
+                    + "<p><img src=\"assets/armsUp.png\" width=\"30px\"> <span style=\"color: #ce2900\">raise both wings to fly upward</span></p>"
+                    + "<p><img src=\"assets/armsDown.png\" width=\"30px\"> <span style=\"color: #ce2900\">lower both wings to dive downward</span></p>";
+  for (let text of vidSectControlText) {
+    text.style = "color: #ce2900;";
   }
   for (let b of buttons) {
     b.style = "color: #ce2900; background-color: #d5e0e6;";
@@ -240,6 +246,7 @@ function switchToSwimming() {
   title.textContent = "Swimming Game";
   vidSectHeading.textContent = "Dive into the sea!"
   modeSectHeading.textContent = "You're currently swimming!"
+  vidSectFlavor.textContent = "Hold your arms out like fins to swim";
 
   flyAudio.pause();
   jumpAudio.pause();
@@ -252,8 +259,12 @@ function switchToSwimming() {
   modeSect.style.backgroundColor = "#0f183b";
   vidSectHeading.style = "color: #44e65a";
   modeSectHeading.style = "color: #44e65a";
-  for (let control of vidSectControlText) {
-    control.style = "color: #20bb73";
+  vidSectControls.innerHTML = "<p><img src=\"assets/leanLeftB.png\" width=\"35px\"> <span style=\"color: #20bb73\">tilt your fins left to strafe left</span></p>"
+                    + "<p><img src=\"assets/leanRightB.png\" width=\"35px\"> <span style=\"color: #20bb73\">tilt your fins right to strafe right</span></p>"
+                    + "<p><img src=\"assets/armsUpB.png\" width=\"30px\"> <span style=\"color: #20bb73\">raise both fins to swim upward</span></p>"
+                    + "<p><img src=\"assets/armsDownB.png\" width=\"30px\"> <span style=\"color: #20bb73\">lower both fins to dive downward</span></p>";
+  for (let text of vidSectControlText) {
+    text.style = "color: #20bb73";
   }
   for (let b of buttons) {
     b.style = "color: #20bb73; background-color: #232e5a;";
@@ -272,6 +283,7 @@ function switchToJumping() {
   title.textContent = "Jumping Game";
   vidSectHeading.textContent = "Get a hop on!"
   modeSectHeading.textContent = "You're currently jumping!"
+  vidSectFlavor.textContent = "Squat and tilt your body to hop around";
 
   flyAudio.pause();
   swimAudio.pause();
@@ -279,16 +291,20 @@ function switchToJumping() {
   jumpAudio.play();
 
   body.style.background = "linear-gradient(rgb(243, 184, 73) 85%, rgb(85, 51, 7) 99%";
-  title.style = "color: #0f183b; font-size: 72px; font-family: \"Flavors\", cursive; font-weight: 400; font-style: normal; text-align: center; margin-top: 0;";
-  vidSect.style.backgroundColor = "#0f183b";
-  modeSect.style.backgroundColor = "#0f183b";
-  vidSectHeading.style = "color: #44e65a";
-  modeSectHeading.style = "color: #44e65a";
-  for (let control of vidSectControlText) {
-    control.style = "color: #20bb73";
+  title.style = "color: #312e29; font-size: 68px; font-family: \"Frijole\", cursive; font-weight: 400; font-style: normal; text-align: center; margin-top: 0;";
+  vidSect.style.backgroundColor = "#312e29";
+  modeSect.style.backgroundColor = "#312e29";
+  vidSectHeading.style = "color: #d8d1bf";
+  modeSectHeading.style = "color: #d8d1bf";
+  // the squatting gesture will need to be resized by a teammate
+  vidSectControls.innerHTML = "<p><img src=\"assets/leanLeftC.png\" width=\"35px\"> <span style=\"color: #b4ad9b\">tilt your body left to strafe left</span></p>"
+                    + "<p><img src=\"assets/leanRightC.png\" width=\"35px\"> <span style=\"color: #b4ad9b\">tilt your body right to strafe right</span></p>"
+                    + "<p><img src=\"assets/Squatting Gesture.png\" width=\"120px\" style=\"padding-left: -20px; padding-right: -20px\"> <span style=\"color: #b4ad9b\">squat down to jump forward</span></p>";
+  for (let text of vidSectControlText) {
+    text.style = "color: #b4ad9b";
   }
   for (let b of buttons) {
-    b.style = "color: #20bb73; background-color: #232e5a;";
+    b.style = "color: #b4ad9b; background-color: #14120f;";
   }
   flyGame.style.display = "none";
   swimGame.style.display = "none";
