@@ -169,6 +169,7 @@ function processPose(results) {
     // leftHipEl.textContent = "Jumping high";
     // rightHipEl.textContent = "like a kangaroo!";
     command = "jump";
+    jump(command);
   }
 
   // call these functions to process the poses
@@ -200,6 +201,13 @@ function flyUp(command) {
 
 function diveDown(command) {
   if (command !== "down") return;
+}
+
+function jump(command) {
+  if (command === "jump" && mode == "jumping") {
+    let boing = document.getElementById("jump-sound");
+    boing.play();
+  } else return;
 }
 
 // switch the website to flying mode
@@ -299,7 +307,7 @@ function switchToJumping() {
   // the squatting gesture will need to be resized by a teammate
   vidSectControls.innerHTML = "<p><img src=\"assets/leanLeftC.png\" width=\"35px\"> <span style=\"color: #b4ad9b\">tilt your body left to strafe left</span></p>"
                     + "<p><img src=\"assets/leanRightC.png\" width=\"35px\"> <span style=\"color: #b4ad9b\">tilt your body right to strafe right</span></p>"
-                    + "<p><img src=\"assets/Squatting Gesture.png\" width=\"120px\" style=\"padding-left: -20px; padding-right: -20px\"> <span style=\"color: #b4ad9b\">squat down to jump forward</span></p>";
+                    + "<p><img src=\"assets/New squat image.png\" width=\"40px\" style=\"padding-left: -20px; padding-right: -20px\"> <span style=\"color: #b4ad9b\">squat down to jump forward</span></p>";
   for (let text of vidSectControlText) {
     text.style = "color: #b4ad9b";
   }

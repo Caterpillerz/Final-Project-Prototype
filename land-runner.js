@@ -55,7 +55,9 @@ let restartHold = 0;        // frames the player has held "arms up" on game over
 async function setup() {
   playerImg = await loadImage(GAME.player.src);
   sceneryImg = await loadImage(GAME.scenery.src);
-  obstacleImgs = GAME.obstacles.map(function (o) { return loadImage(o.src); });
+  // removing obstacles from the game for now -- they are causing a bug
+  // where the kangaroo disappears suddenly after ~1.5 jumps
+  // obstacleImgs = GAME.obstacles.map(function (o) { return loadImage(o.src); });
 
   // PERFORMANCE: draw at normal resolution even on retina screens.
   // Otherwise the canvas is 2400x1600 and every frame costs 4x as much.
@@ -71,11 +73,11 @@ async function setup() {
   playerImg = shrink(playerImg, GAME.player.size * 2);
   playerHitImg = bakeTint(playerImg, [255, 110, 110]);
   sceneryImg = shrink(sceneryImg, 512);
-  obstacleImgs = obstacleImgs.map(function (img, i) {
-    let small = shrink(img, 600);
-    let t = GAME.obstacles[i].tint;
-    return t ? bakeTint(small, t) : small;
-  });
+  // obstacleImgs = obstacleImgs.map(function (img, i) {
+  //   let small = shrink(img, 600);
+  //   let t = GAME.obstacles[i].tint;
+  //   return t ? bakeTint(small, t) : small;
+  // });
 
   for (var i = 0; i < GAME.scenery.count; i++) {
     particles[i] = new Scenery();
@@ -133,8 +135,8 @@ function draw() {
     particles[i].show();
   }
   drawingContext.globalAlpha = 1;
-  updateObstacles();
-  drawWarnings();             // optional, see the WARNING BOXES section
+  // updateObstacles();
+  // drawWarnings();             // optional, see the WARNING BOXES section
   drawPlayer();
   pop();
 
@@ -214,87 +216,88 @@ function drawPlayer() {
 }
 
 // ---------- obstacles ----------
+// no obstacles for now
 
-function updateObstacles() {
-  if (!gameOver && speed > 1) {
-    framesUntilNextObstacle--;
-    if (framesUntilNextObstacle <= 0) {
-      obstacles.push(new Obstacle());
-      framesUntilNextObstacle = floor(random(60, 120));
-    }
-  }
+// function updateObstacles() {
+//   if (!gameOver && speed > 1) {
+//     framesUntilNextObstacle--;
+//     if (framesUntilNextObstacle <= 0) {
+//       obstacles.push(new Obstacle());
+//       framesUntilNextObstacle = floor(random(60, 120));
+//     }
+//   }
 
-  for (let o of obstacles) o.update();
-  obstacles = obstacles.filter(function (o) { return !o.done; });
+//   for (let o of obstacles) o.update();
+//   obstacles = obstacles.filter(function (o) { return !o.done; });
 
-  // draw the far ones first so close ones end up on top
-  obstacles.sort(function (a, b) { return b.z - a.z; });
-  for (let o of obstacles) o.show();
-}
+//   // draw the far ones first so close ones end up on top
+//   obstacles.sort(function (a, b) { return b.z - a.z; });
+//   for (let o of obstacles) o.show();
+// }
 
-function Obstacle() {
-  let pick = floor(random(obstacleImgs.length));
-  this.img = obstacleImgs[pick];
-  this.cfg = GAME.obstacles[pick];
-  this.aspect = this.img.width / this.img.height;
-  // optional per-obstacle settings (see game.js): scale = draw bigger/smaller,
-  // hitW / hitH = how much of the image counts as solid (for pictures with
-  // lots of empty space around them)
-  this.scale = this.cfg.scale || 1;
-  this.hitW = this.cfg.hitW || 0.4;
-  this.hitH = this.cfg.hitH || 0.35;
-  // aim it near the player so it's a real threat
-  this.x = camX + random(-350, 350);
-  // Changing the starting y so that rocks can only spawn so high,
-  // they always spawn on the ground 
-  this.y = camY + PLAYER_Y + random(-200, 100);
-  this.z = width;
-  this.flip = random() < 0.5;
-  this.done = false;
+// function Obstacle() {
+//   let pick = floor(random(obstacleImgs.length));
+//   this.img = obstacleImgs[pick];
+//   this.cfg = GAME.obstacles[pick];
+//   this.aspect = this.img.width / this.img.height;
+//   // optional per-obstacle settings (see game.js): scale = draw bigger/smaller,
+//   // hitW / hitH = how much of the image counts as solid (for pictures with
+//   // lots of empty space around them)
+//   this.scale = this.cfg.scale || 1;
+//   this.hitW = this.cfg.hitW || 0.4;
+//   this.hitH = this.cfg.hitH || 0.35;
+//   // aim it near the player so it's a real threat
+//   this.x = camX + random(-350, 350);
+//   // Changing the starting y so that rocks can only spawn so high,
+//   // they always spawn on the ground 
+//   this.y = camY + PLAYER_Y + random(-200, 100);
+//   this.z = width;
+//   this.flip = random() < 0.5;
+//   this.done = false;
 
-  // where it is on screen at depth z (defaults to where it is right now)
-  this.screenPos = function (z) {
-    if (z === undefined) z = this.z;
-    let h = map(z, 0, width, GAME.obstacleSize, 8) * this.scale;
-    return {
-      sx: ((this.x - camX) * Z_HIT) / z,
-      sy: ((this.y - camY) * Z_HIT) / z,
-      w: h * this.aspect,
-      h: h,
-    };
-  };
+//   // where it is on screen at depth z (defaults to where it is right now)
+//   this.screenPos = function (z) {
+//     if (z === undefined) z = this.z;
+//     let h = map(z, 0, width, GAME.obstacleSize, 8) * this.scale;
+//     return {
+//       sx: ((this.x - camX) * Z_HIT) / z,
+//       sy: ((this.y - camY) * Z_HIT) / z,
+//       w: h * this.aspect,
+//       h: h,
+//     };
+//   };
 
-  this.update = function () {
-    this.z -= speed;
-    if (this.z < Z_HIT) {
-      // check exactly where it is as it reaches the player (it may have moved
-      // a little past this point during the frame)
-      this.z = Z_HIT;
-      if (this.willHit()) gameOver = true;
-      else dodged++;
-      this.done = true;
-    }
-  };
+//   this.update = function () {
+//     this.z -= speed;
+//     if (this.z < Z_HIT) {
+//       // check exactly where it is as it reaches the player (it may have moved
+//       // a little past this point during the frame)
+//       this.z = Z_HIT;
+//       if (this.willHit()) gameOver = true;
+//       else dodged++;
+//       this.done = true;
+//     }
+//   };
 
-  // if the player stays where they are, will this hit them when it arrives?
-  this.willHit = function () {
-    let p = this.screenPos(Z_HIT);
-    return (
-      abs(p.sx) < p.w * this.hitW + GAME.player.hitW &&
-      abs(p.sy - PLAYER_Y) < p.h * this.hitH + GAME.player.hitH
-    );
-  };
+//   // if the player stays where they are, will this hit them when it arrives?
+//   this.willHit = function () {
+//     let p = this.screenPos(Z_HIT);
+//     return (
+//       abs(p.sx) < p.w * this.hitW + GAME.player.hitW &&
+//       abs(p.sy - PLAYER_Y) < p.h * this.hitH + GAME.player.hitH
+//     );
+//   };
 
-  this.show = function () {
-    let p = this.screenPos();
-    push();
-    imageMode(CENTER);
-    translate(p.sx, p.sy);
-    if (this.flip) scale(-1, 1);
-    image(this.img, 0, 0, p.w, p.h);
-    pop();
-  };
-}
+//   this.show = function () {
+//     let p = this.screenPos();
+//     push();
+//     imageMode(CENTER);
+//     translate(p.sx, p.sy);
+//     if (this.flip) scale(-1, 1);
+//     image(this.img, 0, 0, p.w, p.h);
+//     pop();
+//   };
+// }
 
 // =====================================================================
 // WARNING BOXES (optional)
@@ -306,52 +309,52 @@ function Obstacle() {
 // drawWarnings() line in draw(). Nothing else uses it.
 // =====================================================================
 
-const WARN_Z = 1000;        // boxes fade in once obstacles are this close
+// const WARN_Z = 1000;        // boxes fade in once obstacles are this close
 
-function drawWarnings() {
-  let danger = false;
-  for (let o of obstacles) {
-    if (o.z > WARN_Z) continue;
-    drawWarningBox(o);
-    if (o.willHit()) danger = true;
-  }
-  if (danger && !gameOver) drawDangerRing();
-}
+// function drawWarnings() {
+//   let danger = false;
+//   for (let o of obstacles) {
+//     if (o.z > WARN_Z) continue;
+//     drawWarningBox(o);
+//     if (o.willHit()) danger = true;
+//   }
+//   if (danger && !gameOver) drawDangerRing();
+// }
 
-// outline of the obstacle's solid part, at the spot where it will reach you
-function drawWarningBox(o) {
-  let p = o.screenPos(Z_HIT);
-  let fade = map(o.z, WARN_Z, Z_HIT, 0, 1);
-  push();
-  rectMode(CENTER);
-  if (o.willHit()) {
-    fill(255, 40, 40, 60 * fade);
-    stroke(255, 40, 40, 255 * fade);
-    strokeWeight(4);
-  } else {
-    noFill();
-    stroke(255, 255, 255, 160 * fade);
-    strokeWeight(2);
-    drawingContext.setLineDash([12, 10]);
-  }
-  rect(p.sx, p.sy, p.w * o.hitW * 2, p.h * o.hitH * 2, 20);
-  drawingContext.setLineDash([]);
-  pop();
-}
+// // outline of the obstacle's solid part, at the spot where it will reach you
+// function drawWarningBox(o) {
+//   let p = o.screenPos(Z_HIT);
+//   let fade = map(o.z, WARN_Z, Z_HIT, 0, 1);
+//   push();
+//   rectMode(CENTER);
+//   if (o.willHit()) {
+//     fill(255, 40, 40, 60 * fade);
+//     stroke(255, 40, 40, 255 * fade);
+//     strokeWeight(4);
+//   } else {
+//     noFill();
+//     stroke(255, 255, 255, 160 * fade);
+//     strokeWeight(2);
+//     drawingContext.setLineDash([12, 10]);
+//   }
+//   rect(p.sx, p.sy, p.w * o.hitW * 2, p.h * o.hitH * 2, 20);
+//   drawingContext.setLineDash([]);
+//   pop();
+// }
 
-// pulsing red ring around the player = something is going to hit you, move!
-function drawDangerRing() {
-  let pulse = (sin(frameCount * 0.4) + 1) / 2;
-  let bob = sin(frameCount * 0.15) * 4;   // follows the player's bob
-  push();
-  noFill();
-  stroke(255, 50, 50, 140 + pulse * 115);
-  strokeWeight(5);
-  ellipse(0, PLAYER_Y + bob,
-    GAME.player.hitW * 2 + 50 + pulse * 14,
-    GAME.player.hitH * 2 + 50 + pulse * 14);
-  pop();
-}
+// // pulsing red ring around the player = something is going to hit you, move!
+// function drawDangerRing() {
+//   let pulse = (sin(frameCount * 0.4) + 1) / 2;
+//   let bob = sin(frameCount * 0.15) * 4;   // follows the player's bob
+//   push();
+//   noFill();
+//   stroke(255, 50, 50, 140 + pulse * 115);
+//   strokeWeight(5);
+//   ellipse(0, PLAYER_Y + bob,
+//     GAME.player.hitW * 2 + 50 + pulse * 14,
+//     GAME.player.hitH * 2 + 50 + pulse * 14);
+//   pop();
+// }
 
 // =====================================================================
 // END OF WARNING BOXES
