@@ -59,6 +59,8 @@ try {
 const video = document.getElementById("video");
 const gameFrame = document.querySelector("#game-section iframe");
 const swimFrame = document.querySelector("#game2-section iframe");
+// adding the land game iframe so that we can send messages to it
+const landFrame = document.querySelector("#game3-section iframe");
 
 async function startCamera() {
   const stream = await navigator.mediaDevices.getUserMedia({
@@ -111,13 +113,29 @@ function processPose(results) {
   // which stopped the pose from ever reaching the game.)
   const leftWristEl = document.getElementById("left-wrist");
   const rightWristEl = document.getElementById("right-wrist");
+  const leftHipEl = document.getElementById("left-hip");
+  const rightHipEl = document.getElementById("right-hip");
+  const leftKneeEl = document.getElementById("left-knee");
+  const rightKneeEl = document.getElementById("right-knee");
   if (hasPerson && leftWristEl && rightWristEl) {
     const leftWrist = landmarks[15];
     const rightWrist = landmarks[16];
-    leftWristEl.textContent =
-      `Left wrist x: ${leftWrist.x.toFixed(2)} y: ${leftWrist.y.toFixed(2)}`;
+    const leftHip = landmarks[23];
+    const rightHip = landmarks[24];
+    const leftKnee = landmarks[25];
+    const rightKnee = landmarks[26];
+    // leftWristEl.textContent =
+      `Current command: ${command}`;
     rightWristEl.textContent =
       `Right wrist x: ${rightWrist.x.toFixed(2)} y: ${rightWrist.y.toFixed(2)}`;
+    leftHipEl.textContent =
+      `Left hip x: ${leftHip.x.toFixed(2)} y: ${leftHip.y.toFixed(2)}`;
+    rightHipEl.textContent =
+      `Right hip x: ${rightHip.x.toFixed(2)} y: ${rightHip.y.toFixed(2)}`;
+    leftKneeEl.textContent =
+      `Left knee x: ${leftKnee.x.toFixed(2)} y: ${leftKnee.y.toFixed(2)}`;
+    rightKneeEl.textContent =
+      `Right knee x: ${rightKnee.x.toFixed(2)} y: ${rightKnee.y.toFixed(2)}`;
   }
 
   const pose = readPose(landmarks, video.videoWidth || 640, video.videoHeight || 480);
@@ -142,6 +160,16 @@ function processPose(results) {
     else poseEl.textContent = labels[command];
   }
 
+  // for jumping on land, we want to detect if the player's hips and knees are not far apart,
+  // which is how we can tell if they are squatting (the chosen gesture for making the kangaroo jump)
+  if ((landmarks[25].y - landmarks[23].y) < 0.1 && (landmarks[25].y - landmarks[23].y) > -0.1
+    || (landmarks[26].y - landmarks[24].y) < 0.1 && (landmarks[26].y - landmarks[24].y) > -0.1) {
+    // debugging
+    leftHipEl.textContent = "Jumping high";
+    rightHipEl.textContent = "like a kangaroo!";
+    command = "jump";
+  }
+
   // call these functions to process the poses
   strafeLeft(command);
   strafeRight(command);
@@ -152,6 +180,7 @@ function processPose(results) {
   // tell the camera is still alive (it falls back to arrow keys otherwise).
   gameFrame.contentWindow.postMessage({ type: "pose", command }, "*");
   swimFrame.contentWindow.postMessage({ type: "pose", command }, "*");
+  landFrame.contentWindow.postMessage({ type: "pose", command }, "*");
 }
 
 // The game does the actual steering (see game.js). These hooks stay here in case

@@ -38,17 +38,24 @@ let dodged = 0;
 let framesUntilNextObstacle = 90;
 let restartHold = 0;        // frames the player has held "arms up" on game over
 
+// put in the pose stuff as from the macro prototype
+// and then the training is added on top
+
 // i HAVE to name this preload() apparently.
 // it forces all the images to be loaded first
 // before the rest of the js / app can create instances
 // of them in setup
-function preload() {
-  playerImg = loadImage(GAME.player.src);
-  sceneryImg = loadImage(GAME.scenery.src);
-  obstacleImgs = GAME.obstacles.map(function (o) { return loadImage(o.src); });
-}
+// function preload() {
+//   playerImg = loadImage(GAME.player.src);
+//   sceneryImg = loadImage(GAME.scenery.src);
+//   obstacleImgs = GAME.obstacles.map(function (o) { return loadImage(o.src); });
+// }
 
-function setup() {
+async function setup() {
+  playerImg = await loadImage(GAME.player.src);
+  sceneryImg = await loadImage(GAME.scenery.src);
+  obstacleImgs = GAME.obstacles.map(function (o) { return loadImage(o.src); });
+
   // PERFORMANCE: draw at normal resolution even on retina screens.
   // Otherwise the canvas is 2400x1600 and every frame costs 4x as much.
   pixelDensity(1);
@@ -102,9 +109,12 @@ function draw() {
   if (isHidden()) return;
 
   background(GAME.background[0], GAME.background[1], GAME.background[2]);
+  // createLand();
+
 
   if (!gameOver) {
-    speed = map(constrain(mouseX, 0, width), 0, width, 0, GAME.maxSpeed);
+    // speed = map(constrain(mouseX, 0, width), 0, width, 0, GAME.maxSpeed);
+    speed = 0;
     steer();
     distance += speed / 10;
   } else {
@@ -129,7 +139,7 @@ function draw() {
   if (gameOver) drawGameOver();
 }
 
-// ---------- steering ----------
+// ---------- steering, movement, etc ----------
 
 function steer() {
   command = poseCommand;
@@ -144,8 +154,10 @@ function steer() {
 
   if (command === "left") camX -= STEER_SPEED;
   if (command === "right") camX += STEER_SPEED;
-  if (command === "up") camY -= STEER_SPEED;
-  if (command === "down") camY += STEER_SPEED;
+  if (command === "jump") {
+    let jumpSpeed = STEER_SPEED;
+    jump(jumpSpeed);
+  }
   camX = constrain(camX, -CAM_LIMIT, CAM_LIMIT);
   camY = constrain(camY, -CAM_LIMIT, CAM_LIMIT);
 }
@@ -157,6 +169,32 @@ window.addEventListener("message", function (event) {
     lastPoseTime = performance.now();
   }
 });
+
+function jump(jumpSpeed) {
+  // debugging. ground level is when camY = 0,
+  // and when PLAYER_Y = 260.
+  // only jump when we're at ground level.
+  // I have to remember that y is inverted on web browsers.
+  // document.write("I'm gonna jump! Ground level is " + PLAYER_Y);
+  speed = 16;
+  PLAYER_Y -= jumpSpeed;
+  // PLAYER_Y -= gravity(jumpSpeed);
+  // let jumping = false;
+  // if (camY >= 0) {
+  //   jumping = true;
+  // }
+  // while (jumping) {
+  //   speed = 16;
+  //   camY -= STEER_SPEED;
+  // }
+}
+
+// A helper function to make the kangaroo fall upon jumping
+function gravity(jumpSpeed) {
+  while (PLAYER_Y < 260) {
+    return jumpSpeed - 1;
+  }
+}
 
 // ---------- the player ----------
 
